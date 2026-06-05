@@ -16,7 +16,7 @@ source .venv/bin/activate  # On macOS and Linux
 .venv\Scripts\activate     # On Windows PowerShell
 
 # Install in editable mode with dev dependencies
-uv pip install -e ".[dev]"
+uv pip install -e . --group dev
 
 # Install pre-commit hooks
 pre-commit install
@@ -61,7 +61,7 @@ mypy movement
 ### Documentation
 ```bash
 # Install documentation dependencies
-pip install -e ".[docs]"
+uv pip install -e . --group docs
 
 # Build documentation (from docs/ directory)
 cd docs
@@ -286,7 +286,7 @@ git push --follow-tags
 
 This triggers:
 1. Linting checks
-2. Tests across Python 3.11, 3.12, 3.13 on Linux, macOS, Windows
+2. Tests across Python 3.12, 3.13, 3.14 on Linux, macOS, Windows
 3. Build source distribution and wheels
 4. Deployment to PyPI (automatic for tags)
 
